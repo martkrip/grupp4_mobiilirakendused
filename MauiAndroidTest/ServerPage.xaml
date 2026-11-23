@@ -18,7 +18,11 @@
                    Keyboard="Text"
                    HorizontalOptions="Fill"/>
                 <Button Text="Submit"
-                    BackgroundColor="#FF09AF3B"/>
+                    BackgroundColor="#FF09AF3B"
+                    Clicked="OnSubmitClicked"/>
+            <Button Text="Load Movies"
+                        BackgroundColor="#2196F3"
+                        Clicked="OnLoadMoviesClicked"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>
