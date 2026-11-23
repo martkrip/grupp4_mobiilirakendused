@@ -11,17 +11,12 @@ Seadistamise juhisega pidi lihtsalt meenutama eelnevaid sammusid, mis oli enamas
 
 Martin Toomas sai emulaatori (Visual Studios) tööle, kuid malliga oli probleem. (Error APT2265). Probleemi tekitas sellest, et Martinil oli ühes kaustas non-ASCII tähed. Selle parandamiseks pidi kausta ümber nimetama.
 
-
-
 Siiamaani on panustanud:
 Martin Toomas githubi loomisega, emulaatori üles panemisega, seadistamise juhise kirjutamisega, blogi täiendamisega.
 Oskar malli loomise, 1% muudatusega ja blogi kirjutamisega.
 Jonas debuggeri füüsilise käivitamisega
 Juhan malli täiendamisega
 Dylan malli täiendamisega, testimisega ja dokumentatsiooni kirjutamisega.
-
-
-
 
 Kolmas ülesanne:
 
@@ -37,9 +32,6 @@ Sügavamatele lehtedele navigeerides jäävad need vastava tab-i navigeerimissta
 Mitmelehelise lahenduse ja tab-navigatsiooni implementeerimine osutus .NET MAUI-s üsna lihtsaks. Kõige rohkem tähelepanu võttis alamlehtede navigeerimisstacki käitumise mõistmine, kuna MAUI säilitab iga tab-i navigeerimisajaloo eraldi. Pärast stacki tööpõhimõtte mõistmist oli võimalik soovitud käitumine suhteliselt vähese lisakoodiga tekitada.
 
 Panustas Quentin
-
-
-
 
 Neljas ülesanne- sensorite kasutamine:
 
@@ -76,18 +68,16 @@ Palju probleeme oli ka füüsilisel seadmel rakenduse testimisega, kuna millegi 
 
 Tegelesid Oskar, Dylan ja Juhan
 
-
 Kuues ülesanne - Andmete hoidmine ja ligipääs
 
 Sätette leht salvestab sätette seisud ja teksti- ja pildifailid lokaalselt app data'sse, nii, et need on olemas ka peale rakenduse sulgemist. Lehel on kolm osa: oma sätted, tekstifaili lahter ja foto lahter. Sätted salvestatakse läbi Preferences API. Teksti- ja pildifailid salvestatakse FileSystem.AppDataDirectory alla. Pilt saab unikaalse nime kuupäevaga. Foto tegemiseks kasutasime nagu varem MediaPicker'it.
-Lehe uuesti avamisel loeme andmed läbi OnAppearing'u. 
+Lehe uuesti avamisel loeme andmed läbi OnAppearing'u.
 Leht toetab praegu ainult ühe samanimelist "note.txt" tekstifaili salvestamist ja vaatamist. Ja näitab ainult viimati tehtud pilti.
 Lehele saab liikuda läbi "sensors" lehekülje.
 
 Preferences ja AppDataDirectory kasutamine ei esitanud raskusi.
 
-
-7. ülesanne. Võrgulahendus
+7. ülesanne. Backend Võrgulahendus
 
 REST API ja HTTPS-protokoll. ReqRes
 
@@ -98,7 +88,7 @@ Otsustasin kasutada ReqRes, kuna erinevalt tavalisest test-API-st võimaldab see
 Lõin ReqRes'is movies collection'i järgmiste väljadega:
 title String
 coverImage String Filmi kaanepildi URL
-releaseDate String (date) Filmi väljalaskekuupäev 
+releaseDate String (date) Filmi väljalaskekuupäev
 completed Boolean Kas film on vaadatud
 
 Testisin API tööd PowerShelli kaudu, kasutades GET- ja POST-päringuid. POST-päringuga lisatud andmed jäid serverisse alles ning olid hiljem GET-päringuga kättesaadavad.
@@ -113,7 +103,7 @@ AddMovieAsync(Movie movie, string manageKey) - Meetod võimaldab lisada serveris
 
 Mõlemad meetodid on asünkroonsed, et päringute ajal ei blokeeruks kasutajaliides.
 
-ReqRes kasutab API võtmeid ligipääsu kontrollimiseks. Andmete lugemiseks kasutan avalikku pub_ võtit, mis on lisatud API-teenuse konfiguratsiooni. See võimaldab kasutada GetMoviesAsync() meetodit ilma täiendava seadistamiseta. Andmete lisamiseks on vajalik pro_ haldusvõti. Seda ei ole GitHubis ega rakenduse lähtekoodis, vaid antakse POST-meetodile eraldi argumendina. Post lahendus sobib vaid testimiseks, edaspidi tuleks andmete muutmiseks kasutada turvalisemat autentimist.
+ReqRes kasutab API võtmeid ligipääsu kontrollimiseks. Andmete lugemiseks kasutan avalikku pub* võtit, mis on lisatud API-teenuse konfiguratsiooni. See võimaldab kasutada GetMoviesAsync() meetodit ilma täiendava seadistamiseta. Andmete lisamiseks on vajalik pro* haldusvõti. Seda ei ole GitHubis ega rakenduse lähtekoodis, vaid antakse POST-meetodile eraldi argumendina. Post lahendus sobib vaid testimiseks, edaspidi tuleks andmete muutmiseks kasutada turvalisemat autentimist.
 
 Vajadusel saab täiendada PUT-, PATCH- ja DELETE-meetoditega.
 
@@ -125,4 +115,12 @@ Microsoft – HttpClient https://learn.microsoft.com/en-us/dotnet/fundamentals/n
 ReqRes – API dokumentatsioon https://reqres.in/docs
 
 ^Tegi Quentin
-Seitsmes Ülesanne - 
+Seitsmes Ülesanne - Frontend
+
+(Oskar Padu TODO)
+
+Martin lisas GET ja POST funktsionaalsust ServerPage'ile, mis lasi filme üles laadida ja lugeda kui palju filme oli andmebaasis. Selle jaoks pidi funktsioone lisama ServerPage.xaml.cs
+
+Raskusi sellega ei olnud, aga tekkis üks vea, kuna paar filmides oli kirjas "completed" = "false", mis ei sobinud, kuna completed class pidi olema boolean, aga oli stringina kirjutatud. Selle parandamiseks pidi Quentin andmebaasi sisu kustutama.
+
+Tegi Martin ja Oskar Padu
