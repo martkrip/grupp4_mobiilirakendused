@@ -117,7 +117,7 @@ ReqRes – API dokumentatsioon https://reqres.in/docs
 ^Tegi Quentin
 Seitsmes Ülesanne - Frontend
 
-(Oskar Padu TODO)
+Oskar lõi uue lehe, mis siduda Quentini loodud backendiga. Lisas lehele väljad, kuhu sisestada infot, mida siis serverisse edasi saata. Lisas navigatsiooniribale uue nupu, millega otse serveri lehele liikuda. Muutis ka algfailides ridu, et uus leht ja navigatsioon töötaks.
 
 Martin lisas GET ja POST funktsionaalsust ServerPage'ile, mis lasi filme üles laadida ja lugeda kui palju filme oli andmebaasis. Selle jaoks pidi funktsioone lisama ServerPage.xaml.cs
 
