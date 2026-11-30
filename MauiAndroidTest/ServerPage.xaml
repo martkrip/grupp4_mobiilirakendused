@@ -2,27 +2,41 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiAndroidTest.ServerPage"
-             Title="ServerPage">
+             Title="ServerPage"
+             BackgroundColor="#141414">
     
     <ScrollView>
         <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-                <Label
+            Padding="30,20"
+            Spacing="20">
+            <Label
                 Text="Server Page"
+                TextColor="#FF2222"
+                FontAttributes="Bold"
                 FontSize="24" />
-                <Entry x:Name="TextBox"
-                   Placeholder="Sisesta tekst"
-                   BackgroundColor="#FF09AF3B"
-                   TextColor="Black"
-                   Keyboard="Text"
-                   HorizontalOptions="Fill"/>
-                <Button Text="Submit"
-                    BackgroundColor="#FF09AF3B"
-                    Clicked="OnSubmitClicked"/>
-            <Button Text="Load Movies"
-                        BackgroundColor="#2196F3"
-                        Clicked="OnLoadMoviesClicked"/>
+            
+            <Entry
+                x:Name="TextBox"
+                Placeholder="Sisesta tekst"
+                PlaceholderColor="#666666"
+                BackgroundColor="#F3EDF7"
+                TextColor="#000000"
+                Keyboard="Text"
+                HorizontalOptions="Fill"/>
+            
+            <Button
+                Text="Submit"
+                BackgroundColor="#FF2222"
+                TextColor="White"
+                CornerRadius="8"
+                Clicked="OnSubmitClicked"/>
+            
+            <Button
+                Text="Load Movies"
+                BackgroundColor="#FF2222"
+                TextColor="White"
+                CornerRadius="8"
+                Clicked="OnLoadMoviesClicked"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

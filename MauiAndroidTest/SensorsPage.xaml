@@ -2,29 +2,44 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiAndroidTest.SensorsPage"
-             Title="Sensors Page">
+             Title="Sensors Page"
+             BackgroundColor="#141414">
     <ScrollView>
         <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
+            Padding="30,20"
+            Spacing="20">
             <Label
                 Text="Sensorid"
+                TextColor="#FF2222"
+                FontAttributes="Bold"
                 FontSize="24" />
 
             <Button
                 Text="Ava kaamera lehekülg"
+                BackgroundColor="#FF2222"
+                TextColor="White"
+                CornerRadius="8"
                 Clicked="OpenCameraPage" />
             
             <Button
                 Text="Ava Sättete lehekülg"
+                BackgroundColor="#FF2222"
+                TextColor="White"
+                CornerRadius="8"
                 Clicked="OpenSettingsPage" />
 
             <Button
                 Text="Ava AR lehekülg"
+                BackgroundColor="#FF2222"
+                TextColor="White"
+                CornerRadius="8"
                 Clicked="OnARClicked"/>
             
             <Button
                 Text="Open 3.2"
+                BackgroundColor="#FF2222"
+                TextColor="White"
+                CornerRadius="8"
                 Clicked="OpenThirdTwo" />
 
         </VerticalStackLayout>

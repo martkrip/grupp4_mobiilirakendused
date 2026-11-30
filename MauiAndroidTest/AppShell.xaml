@@ -6,9 +6,12 @@
     xmlns:local="clr-namespace:MauiAndroidTest"
     Title="MauiAndroidTest"
 
-    Shell.TabBarBackgroundColor="#808080"
-    Shell.TabBarTitleColor="White"
-    Shell.TabBarUnselectedColor="#D0D0D0">
+    Shell.BackgroundColor="#141414"
+    Shell.ForegroundColor="#FF2222"
+    Shell.TitleColor="#FF2222"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarTitleColor="#FF2222"
+    Shell.TabBarUnselectedColor="#666666">
     
     <TabBar>
         <ShellContent

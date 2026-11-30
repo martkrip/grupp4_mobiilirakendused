@@ -1,4 +1,4 @@
-﻿namespace MauiAndroidTest;
+namespace MauiAndroidTest;
 
 public partial class MainPage : ContentPage
 {
@@ -22,7 +22,7 @@ public partial class MainPage : ContentPage
 		SemanticScreenReader.Announce(CounterBtn.Text);
 	}
 	
-	private void OnSubmitClicked(object sender, EventArgs e)
+	private void OnSubmitClicked(object? sender, EventArgs e)
 	{
 		string userText = TextBox.Text;
 		if (string.IsNullOrWhiteSpace(userText))
@@ -31,6 +31,7 @@ public partial class MainPage : ContentPage
 		var NewLabel = new Label
 		{
 			Text = $"{DateTime.Now:HH:mm} - {userText}",
+			TextColor = Color.FromArgb("#FF2222"),
 			FontSize = 16,
 			Margin = new Thickness(0, 5)
 		};
@@ -42,5 +43,4 @@ public partial class MainPage : ContentPage
 
         TextBox.Text = string.Empty;
 	}
-
 }

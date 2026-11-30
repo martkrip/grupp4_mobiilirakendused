@@ -2,14 +2,20 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MauiAndroidTest.CameraPage"
-             Title="Camera Page">
-    <VerticalStackLayout>
+             Title="Camera Page"
+             BackgroundColor="#141414">
+    <VerticalStackLayout Padding="30,20" Spacing="20">
         <Label 
             Text="Kaamera sensor"
-            VerticalOptions="Center" 
+            TextColor="#FF2222"
+            FontAttributes="Bold"
+            FontSize="24"
             HorizontalOptions="Center" />
         <Button
             Text="Ava kaamera"
+            BackgroundColor="#FF2222"
+            TextColor="White"
+            CornerRadius="8"
             Clicked="OpenCameraClicked" />
         <Image
             x:Name="CapturedImage"
