@@ -58,3 +58,6 @@ dkms.conf
 **/bin/
 **/obj/
 *.user
+
+# Token
+token.json
