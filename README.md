@@ -1,6 +1,8 @@
-# Käivitamise juhis
+# .NET MAUI Maui Movie App
 
-## Eeldused
+## Käivitamise juhis
+
+### Eeldused
 
 Projekti käivitamiseks on vajalik:
 
@@ -10,7 +12,7 @@ Projekti käivitamiseks on vajalik:
 - Android SDK
 - Android emulator or android device
 
-## Projekti kloonimine:
+### Projekti kloonimine:
 
 Klooni projekt:
 `gh repo clone martkrip/grupp4_mobiilirakendused`
@@ -19,7 +21,7 @@ Liigu projekti kausta
 
 `cd grupp4_mobiilirakendused`
 
-## Seadistamine Visual Studios ja rakenduse paigaldamine seadmesse
+### Seadistamine Visual Studios ja rakenduse paigaldamine seadmesse
 1. Ava projekt Visual Studios
 2. Ava `MauiAndroidTest` kaust
 3. Tools -> Android -> Android Device Manager -> + New -> Pixel 8 - API 36.0
@@ -31,7 +33,7 @@ Liigu projekti kausta
 
 Rakendust saab ka käivitada füüsilises Android-seadmes, kui seadmel on arendaja režiim ja USB debugging sisse lülitatud ning on ühendatud arvutiga
 
-## Debugger käivitamine Virtual Studios
+### Debugger käivitamine Virtual Studios
 1. Vali `MauiAndroidTest` käivitamisprojektiks
 2. Vali käivitatud virtuaalne või füüsiline Androidi seade
 3. Käivita rohelise nupuga
