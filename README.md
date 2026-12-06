@@ -37,3 +37,6 @@ Rakendust saab ka käivitada füüsilises Android-seadmes, kui seadmel on arenda
 1. Vali `MauiAndroidTest` käivitamisprojektiks
 2. Vali käivitatud virtuaalne või füüsiline Androidi seade
 3. Käivita rohelise nupuga
+
+## TMDB Attribution
+This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.
