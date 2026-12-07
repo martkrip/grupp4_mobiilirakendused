@@ -15,7 +15,7 @@
     
     <TabBar>
         <ShellContent
-            Title="Leht 1"
+            Title="Browse"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />
 

@@ -1,74 +1,70 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="MauiAndroidTest.MainPage"
-             BackgroundColor="#141414">
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAndroidTest.MainPage"
+    Title="Movies">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="30,20" Spacing="20">
+    <Grid RowDefinitions="*,Auto" Padding="12" RowSpacing="12">
 
-            <!-- Popcorn Clipart Image -->
-            <Image
-                Source="popcorn.svg"
-                HeightRequest="190"
-                Aspect="AspectFit"
-                SemanticProperties.Description="Cinema popcorn clipart from Pixabay (yeah it is free to use)" />
+        <CollectionView
+            x:Name="MoviesCollection"
+            Grid.Row="0"
+            SelectionMode="Single"
+            SelectionChanged="MoviesSelectionChanged">
 
-            <Label
-                Text="Movie Watchlist"
-                TextColor="#E50914"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid
+                        ColumnDefinitions="90,*"
+                        ColumnSpacing="12"
+                        Padding="5">
 
-            <Label
-                Text="Keep track of what you’ve watched, what movies you may like and what’s happening near you!"
-                TextColor="White"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+                        <Image
+                            Source="{Binding PosterUrl}"
+                            HeightRequest="130"
+                            Aspect="AspectFill"/>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            VerticalOptions="Center">
+
+                            <Label
+                                Text="{Binding Title}"
+                                FontSize="18"
+                                FontAttributes="Bold"/>
+
+                            <Label
+                                Text="{Binding ReleaseDate}"
+                                FontSize="13"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout
+            Grid.Row="1"
+            HorizontalOptions="Center"
+            Spacing="15">
 
             <Button
-                x:Name="CounterBtn"
-                Text="Click me"
-                BackgroundColor="#E50914"
-                TextColor="White"
-                CornerRadius="8"
-                SemanticProperties.Hint="Counts the number of times you click"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Fill" />
+                x:Name="PreviousButton"
+                Text="Previous"
+                Clicked="PreviousClicked"/>
 
-            <VerticalStackLayout Spacing="15" Padding="0,10">
-                <Entry
-                    x:Name="TextBox"
-                    Placeholder="Sisesta tekst"
-                    PlaceholderColor="#888888"
-                    BackgroundColor="#FFF2F2"
-                    TextColor="#212121"
-                    Keyboard="Text"
-                    HorizontalOptions="Fill" />
+            <Label
+                x:Name="PageLabel"
+                Text="Page 1"
+                VerticalOptions="Center"/>
 
-                <Button
-                    Text="Submit"
-                    BackgroundColor="#E50914"
-                    TextColor="White"
-                    CornerRadius="8"
-                    Clicked="OnSubmitClicked" />
+            <Button
+                x:Name="NextButton"
+                Text="Next"
+                Clicked="NextClicked"/>
 
-                <Label
-                    x:Name="EntryCountLabel"
-                    Text="Entries: 0"
-                    TextColor="#E50914"
-                    FontAttributes="Bold"
-                    FontSize="18"
-                    HorizontalOptions="Center" />
+        </HorizontalStackLayout>
 
-                <VerticalStackLayout
-                    x:Name="TextListContainer"
-                    Spacing="5">
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-
-        </VerticalStackLayout>
-    </ScrollView>
-
+    </Grid>
 </ContentPage>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAndroidTest.MovieDetailsPage"
+    Title="Movie details">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ActivityIndicator
+            x:Name="LoadingIndicator"
+            Grid.Row="0"
+            IsVisible="False"
+            HorizontalOptions="Center" />
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="20"
+                Spacing="12">
+
+                <BoxView HeightRequest="1" Color="Gray" />
+
+                <Button
+                    x:Name="WatchedButton"
+                    Text="Vaatamata"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    Clicked="WatchedClicked" />
+
+                <Label
+                    Text="Minu hinnang"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="8">
+
+                    <Button
+                        x:Name="Star1"
+                        Text="☆"
+                        CommandParameter="1"
+                        Clicked="StarClicked"
+                        FontSize="32"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        TextColor="Gold" />
+
+                    <Button
+                        x:Name="Star2"
+                        Text="☆"
+                        CommandParameter="2"
+                        Clicked="StarClicked"
+                        FontSize="32"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        TextColor="Gold" />
+
+                    <Button
+                        x:Name="Star3"
+                        Text="☆"
+                        CommandParameter="3"
+                        Clicked="StarClicked"
+                        FontSize="32"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        TextColor="Gold" />
+
+                    <Button
+                        x:Name="Star4"
+                        Text="☆"
+                        CommandParameter="4"
+                        Clicked="StarClicked"
+                        FontSize="32"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        TextColor="Gold" />
+
+                    <Button
+                        x:Name="Star5"
+                        Text="☆"
+                        CommandParameter="5"
+                        Clicked="StarClicked"
+                        FontSize="32"
+                        Padding="0"
+                        BackgroundColor="Transparent"
+                        TextColor="Gold" />
+
+                </HorizontalStackLayout>
+
+                <Label
+                    x:Name="RatingLabel"
+                    Text="Hindamata"
+                    HorizontalOptions="Center" />   
+
+                <BoxView HeightRequest="1" Color="Gray" />
+
+                <Image
+                    Source="{Binding PosterUrl}"
+                    HeightRequest="350"
+                    Aspect="AspectFit" />
+
+                <Label
+                    Text="{Binding Title}"
+                    FontSize="26"
+                    FontAttributes="Bold" />
+
+                <Label
+                    Text="{Binding Tagline}"
+                    FontSize="16"
+                    FontAttributes="Italic" />
+
+                <Label
+                    Text="{Binding ReleaseDate, StringFormat='Release date: {0}'}" />
+
+                <Label
+                    Text="{Binding Runtime, StringFormat='Runtime: {0} minutes'}" />
+
+                <Label
+                    Text="{Binding GenresText, StringFormat='Genres: {0}'}" />
+
+                <Label
+                    Text="{Binding VoteAverage, StringFormat='Rating: {0:F1}/10'}" />
+
+                <Label
+                    Text="Overview"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Margin="0,12,0,0" />
+
+                <Label
+                    Text="{Binding Overview}"
+                    FontSize="15"
+                    LineBreakMode="WordWrap" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

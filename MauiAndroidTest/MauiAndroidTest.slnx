@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="MauiAndroidTest.csproj" />
+  <Project Path="MauiAndroidTest.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
