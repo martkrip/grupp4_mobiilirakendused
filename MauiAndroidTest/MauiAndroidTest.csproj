@@ -41,10 +41,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="token1.json" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
 
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
@@ -58,6 +54,13 @@
     <MauiXaml Update="MovieDetailsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </MauiXaml>
+  </ItemGroup>
+
+  <ItemGroup>
+	<None Remove="token1.json" />
+	<EmbeddedResource Include="token1.json">
+		<LogicalName>MauiAndroidTest.token1.json</LogicalName>
+	</EmbeddedResource>
   </ItemGroup>
 
 </Project>

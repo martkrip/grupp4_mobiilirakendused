@@ -1,3 +1,4 @@
+
 using MauiAndroidTest.Models;
 using MauiAndroidTest.Services;
 
@@ -15,6 +16,11 @@ public partial class MainPage : ContentPage
     // Takistab mitme laadimispäringu samaaegset käivitamist.
     private bool isLoading = false;
 
+    // Hoiab aktiivset otsingusõna, et lehekülgede vahetamisel
+    // kuvataks sama otsingu järgmised või eelmised tulemused.
+    // Tühi väärtus tähendab, et kuvatakse uusimaid filme.
+    private string currentSearchQuery = "";
+
     public MainPage()
     {
         InitializeComponent();
@@ -30,40 +36,58 @@ public partial class MainPage : ContentPage
 
         // TODO: Vältida filmide tarbetut uuesti laadimist,
         // kui kasutaja naaseb filmi üksikasjade lehelt.
-        // Selleks võib kasutada eraldi boolean-muutujat,
-        // mis näitab, kas filmide nimekiri on juba laaditud.
     }
 
-    // Küsib TMDB API-st aktiivse lehekülje filmid,
-    // kuvab need CollectionView elemendis ning
-    // uuendab lehekülgede navigeerimise elemente.
-    private async Task LoadMoviesAsync()
+    // Küsib TMDB API-st uusimad filmid või otsingutulemused,
+    // sõltuvalt aktiivsest otsingusõnast.
+    private async Task LoadMoviesAsync(
+        int? requestedPage = null,
+        string? requestedQuery = null)
     {
-        // Kui laadimine juba toimub, katkestatakse meetod.
         if (isLoading)
             return;
 
         isLoading = true;
 
-        // Keelab lehekülgede vahetamise päringu ajaks.
+        // Kasutab uusi päringuparameetreid, kui need on antud.
+        // Vastasel juhul kasutatakse aktiivse lehekülje andmeid.
+        int page = requestedPage ?? currentPage;
+        string query = requestedQuery ?? currentSearchQuery;
+
+        // Keelab otsimise ja lehekülgede vahetamise päringu ajaks.
         PreviousButton.IsEnabled = false;
         NextButton.IsEnabled = false;
+        MovieSearchBar.IsEnabled = false;
 
         try
         {
-            // Küsib serverist aktiivse lehekülje filmid.
-            // Üks lehekülg sisaldab kuni 20 filmi.
-            var result = await api.GetLatestMoviesAsync(currentPage);
+            TmdbMovieListResponse result;
 
-            // Määrab CollectionView andmeallikaks saadud filmide
-            // nimekirja. XAML-is defineeritud Bindingute kaudu
-            // kuvatakse iga filmi plakat, pealkiri ja kuupäev.
+            // Kui otsingusõna puudub, küsitakse uusimaid filme.
+            // Vastasel juhul kasutatakse TMDB otsingu endpointi.
+            if (string.IsNullOrWhiteSpace(query))
+            {
+                result = await api.GetLatestMoviesAsync(page);
+            }
+            else
+            {
+                result = await api.SearchMoviesAsync(query, page);
+            }
+
+            // Kuvab saadud filmid olemasolevas CollectionView's.
             MoviesCollection.ItemsSource = result.Results;
 
-            // Salvestab serveri tagastatud lehekülgede koguarvu
-            // ning uuendab aktiivse lehekülje teksti.
-            totalPages = result.TotalPages;
-            PageLabel.Text = $"Page {currentPage} / {totalPages}";
+            // Uuendab aktiivse otsingu ja lehekülje andmeid
+            // alles pärast edukat päringut.
+            currentSearchQuery = query;
+            currentPage = page;
+            totalPages = Math.Min(result.TotalPages, 500);
+
+            // Kui otsing ei leidnud ühtegi filmi,
+            // kuvatakse leheküljenumbri asemel vastav teade.
+            PageLabel.Text = totalPages == 0
+                ? "Tulemusi pole"
+                : $"Page {currentPage} / {totalPages}";
 
             // TODO: Vajadusel küsida ReqRes-ist kasutaja filmide
             // vaatamise staatust ja hinnanguid ning kuvada
@@ -77,39 +101,71 @@ public partial class MainPage : ContentPage
         }
         finally
         {
-            // Käivitub sõltumata sellest, kas päring õnnestus
-            // või tekkis selle käigus viga.
+            // Taastab kasutajaliidese sõltumata sellest,
+            // kas päring õnnestus või tekkis viga.
             isLoading = false;
 
-            // Lubab lehekülgede vahetamise ainult juhul,
-            // kui vastavas suunas on veel lehekülgi.
-            PreviousButton.IsEnabled = currentPage > 1;
-            NextButton.IsEnabled = currentPage < totalPages;
+            MovieSearchBar.IsEnabled = true;
+
+            PreviousButton.IsEnabled =
+                totalPages > 0 && currentPage > 1;
+
+            NextButton.IsEnabled =
+                currentPage < totalPages;
+        }
+    }
+
+    // Käivitub, kui kasutaja vajutab otsingunuppu.
+    private async void OnSearchPressed(object sender, EventArgs e)
+    {
+        if (isLoading)
+            return;
+
+        // Eemaldab sisestatud teksti algusest ja lõpust tühikud.
+        string query = MovieSearchBar.Text?.Trim() ?? "";
+
+        // Peidab ekraaniklaviatuuri pärast otsingu käivitamist.
+        MovieSearchBar.Unfocus();
+
+        // Uue otsingu korral alustatakse alati esimeselt leheküljelt.
+        await LoadMoviesAsync(1, query);
+    }
+
+    // Taastab uusimate filmide nimekirja,
+    // kui kasutaja tühjendab otsingukasti.
+    private async void OnSearchTextChanged(
+        object sender,
+        TextChangedEventArgs e)
+    {
+        if (isLoading)
+            return;
+
+        // Päring tehakse ainult siis, kui aktiivne otsing
+        // on olemas ja otsingukast tühjendatakse.
+        // Nii välditakse API päringu tegemist iga tähe sisestamisel.
+        if (string.IsNullOrWhiteSpace(e.NewTextValue)
+            && !string.IsNullOrEmpty(currentSearchQuery))
+        {
+            await LoadMoviesAsync(1, "");
         }
     }
 
     // Liigub järgmisele leheküljele ja laeb järgmised filmid.
     private async void NextClicked(object sender, EventArgs e)
     {
-        // Ei luba lehekülge vahetada laadimise ajal
-        // ega viimasest leheküljest edasi liikuda.
         if (isLoading || currentPage >= totalPages)
             return;
 
-        currentPage++;
-        await LoadMoviesAsync();
+        await LoadMoviesAsync(currentPage + 1);
     }
 
     // Liigub eelmisele leheküljele ja laeb selle filmid.
     private async void PreviousClicked(object sender, EventArgs e)
     {
-        // Ei luba lehekülge vahetada laadimise ajal
-        // ega esimesest leheküljest tagasi liikuda.
         if (isLoading || currentPage <= 1)
             return;
 
-        currentPage--;
-        await LoadMoviesAsync();
+        await LoadMoviesAsync(currentPage - 1);
     }
 
     // Käivitub, kui kasutaja valib filmide nimekirjast filmi.
@@ -118,9 +174,6 @@ public partial class MainPage : ContentPage
         object sender,
         SelectionChangedEventArgs e)
     {
-        // Võtab valitud elementide seast esimese objekti.
-        // Kui valik puudub või objekt ei ole TmdbMovie tüüpi,
-        // katkestatakse meetod.
         if (e.CurrentSelection.FirstOrDefault() is not TmdbMovie movie)
             return;
 
@@ -128,7 +181,6 @@ public partial class MainPage : ContentPage
         // oleks võimalik sama filmi uuesti valida.
         MoviesCollection.SelectedItem = null;
 
-        // Koostab navigeerimisega kaasnevad parameetrid.
         // Filmi ID edastatakse võtmega "MovieId",
         // mille MovieDetailsPage võtab vastu
         // ApplyQueryAttributes meetodi kaudu.

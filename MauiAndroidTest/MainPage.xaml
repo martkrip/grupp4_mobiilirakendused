@@ -4,13 +4,30 @@
     x:Class="MauiAndroidTest.MainPage"
     Title="Movies">
 
-    <Grid RowDefinitions="*,Auto" Padding="12" RowSpacing="12">
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="12"
+          RowSpacing="12">
+
+        <SearchBar
+            x:Name="MovieSearchBar"
+            Grid.Row="0"
+            Placeholder="Otsi filmi..."
+            SearchButtonPressed="OnSearchPressed"
+            TextChanged="OnSearchTextChanged"/>
 
         <CollectionView
             x:Name="MoviesCollection"
-            Grid.Row="0"
+            Grid.Row="1"
             SelectionMode="Single"
             SelectionChanged="MoviesSelectionChanged">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="Filme ei leitud."
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    FontSize="16"/>
+            </CollectionView.EmptyView>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
@@ -45,7 +62,7 @@
         </CollectionView>
 
         <HorizontalStackLayout
-            Grid.Row="1"
+            Grid.Row="2"
             HorizontalOptions="Center"
             Spacing="15">
 

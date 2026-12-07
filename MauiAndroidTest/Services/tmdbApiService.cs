@@ -99,7 +99,36 @@ public class TmdbApiService
         // filtreerimise parameetrid, näiteks populaarsuse,
         // hinnangu, žanri või väljalaskeaasta järgi.
     }
+    // Küsib TMDB API-st filme kasutaja sisestatud filmi nime järgi.
+    // Üks päring tagastab kuni 20 filmi ja lehekülgede informatsiooni.
+    public async Task<TmdbMovieListResponse> SearchMoviesAsync(
+        string query, int page = 1)
+    {
+        if (string.IsNullOrWhiteSpace(query))
+            throw new ArgumentException("Search query cannot be empty.");
 
+        if (page < 1)
+            throw new ArgumentOutOfRangeException(nameof(page));
+
+        // Kodeerib otsingusõna URL-i jaoks sobivasse vormingusse,
+        // et tühikud ja erimärgid ei rikuks API päringut.
+        string encodedQuery = Uri.EscapeDataString(query.Trim());
+
+        // Koostab otsingupäringu vastavalt kasutaja sisendile
+        // ja aktiivsele leheküljenumbrile.
+        string endpoint =
+            $"search/movie?query={encodedQuery}" +
+            $"&page={page}&language=en-US";
+
+        using var response = await client.GetAsync(endpoint);
+
+        response.EnsureSuccessStatusCode();
+
+        // Teisendab API JSON-vastuse filmide nimekirja mudeliks.
+        return await response.Content
+            .ReadFromJsonAsync<TmdbMovieListResponse>()
+            ?? throw new Exception("Empty TMDB response");
+    }
 
     // Küsib konkreetse filmi üksikasjad TMDB ID alusel.
     // Kasutatakse filmi üksikasjade lehe avamisel.
