@@ -61,3 +61,4 @@ dkms.conf
 
 # Token
 token.json
+/MauiAndroidTest/token1.json
